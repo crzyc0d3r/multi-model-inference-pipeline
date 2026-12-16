@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="645" height="1060" viewBox="0 0 645 1060" role="img" aria-labelledby="title description">
+  <title id="title">Multi-model inference pipeline · Architecture and data flow</title>
+  <desc id="description">Question and passages → Dense embedding. Dense embedding → Cosine candidate selection. Cosine candidate selection → Cross encoder reranking. Cross encoder reranking → Entity extraction from top passages. Entity extraction from top passages → Context grounded generation. Context grounded generation → Answer and token usage. Dense embedding → One SIE server (HTTP). Cross encoder reranking → One SIE server (HTTP). Entity extraction from top passages → One SIE server (HTTP). Context grounded generation → One SIE server (HTTP). Bounded workload workers → Question and passages.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-target" class="glyph"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g>
+  </defs>
+  <rect x="1" y="1" width="643" height="1058" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M422.5,191.3 C422.5,201.44 422.5,212.79 422.5,223.67" class="edge-bg"/><path d="M422.5,191.3 C422.5,201.44 422.5,212.79 422.5,223.67" class="edge"/><polygon class="arrow" points="426.11,223.33 422.5,233.63 418.9,223.33"/></g>
+    <g class="gray"><path d="M393.92,306.3 C384.34,317.46 373.5,330.09 363.32,341.95" class="edge-bg"/><path d="M393.92,306.3 C384.34,317.46 373.5,330.09 363.32,341.95" class="edge"/><polygon class="arrow" points="366.22,344.1 356.77,349.57 360.75,339.41"/></g>
+    <g class="gray"><path d="M325.5,421.29 C325.5,431.43 325.5,442.78 325.5,453.66" class="edge-bg"/><path d="M325.5,421.29 C325.5,431.43 325.5,442.78 325.5,453.66" class="edge"/><polygon class="arrow" points="329.11,453.32 325.5,463.62 321.9,453.32"/></g>
+    <g class="gray"><path d="M306.41,536.41 C294.54,557.19 279.06,584.27 265.79,607.5" class="edge-bg"/><path d="M306.41,536.41 C294.54,557.19 279.06,584.27 265.79,607.5" class="edge"/><polygon class="arrow" points="269.07,609.02 260.83,616.18 262.81,605.45"/></g>
+    <g class="gray"><path d="M215.46,696.44 C202.94,717.72 187.11,744.61 173.58,767.59" class="edge-bg"/><path d="M215.46,696.44 C202.94,717.72 187.11,744.61 173.58,767.59" class="edge"/><polygon class="arrow" points="176.87,769.11 168.54,776.16 170.66,765.46"/></g>
+    <g class="gray"><path d="M144.5,856.28 C144.5,877.16 144.5,903.42 144.5,925.73" class="edge-bg"/><path d="M144.5,856.28 C144.5,877.16 144.5,903.42 144.5,925.73" class="edge"/><polygon class="arrow" points="148.11,925.5 144.5,935.8 140.9,925.5"/></g>
+    <g class="violet"><path d="M473.8,306.47 C497.51,326.28 520.5,353.8 520.5,386 520.5,386 520.5,386 520.5,819 520.5,860.89 494.49,900.69 469.41,929.33" class="edge-bg"/><path d="M473.8,306.47 C497.51,326.28 520.5,353.8 520.5,386 520.5,386 520.5,386 520.5,819 520.5,860.89 494.49,900.69 469.41,929.33" class="edge dash"/><polygon class="arrow" points="472.16,931.67 462.55,936.84 466.83,926.8"/></g>
+    <g class="violet"><path d="M353.89,536.39 C370.97,558.57 391.31,589.18 401.5,620 436.15,724.83 432.98,856.54 428.02,925.66" class="edge-bg"/><path d="M353.89,536.39 C370.97,558.57 391.31,589.18 401.5,620 436.15,724.83 432.98,856.54 428.02,925.66" class="edge dash"/><polygon class="arrow" points="431.62,925.92 427.22,935.91 424.43,925.36"/></g>
+    <g class="violet"><path d="M254.19,696.29 C272.76,736.65 304.53,802.43 337.5,856 352.85,880.93 371.97,907.32 388.28,928.71" class="edge-bg"/><path d="M254.19,696.29 C272.76,736.65 304.53,802.43 337.5,856 352.85,880.93 371.97,907.32 388.28,928.71" class="edge dash"/><polygon class="arrow" points="390.93,926.25 394.36,936.61 385.22,930.65"/></g>
+    <g class="violet"><path d="M166.87,856.44 C180.99,877.09 200.99,901.59 224.5,917 226.63,918.4 265.99,929.57 309.15,941.56" class="edge-bg"/><path d="M166.87,856.44 C180.99,877.09 200.99,901.59 224.5,917 226.63,918.4 265.99,929.57 309.15,941.56" class="edge dash"/><polygon class="arrow" points="309.88,938.03 318.84,944.25 307.95,944.97"/></g>
+    <g class="gray"><path d="M422.5,76.35 C422.5,86.56 422.5,97.76 422.5,108.45" class="edge-bg"/><path d="M422.5,76.35 C422.5,86.56 422.5,97.76 422.5,108.45" class="edge"/><polygon class="arrow" points="426.11,108.34 422.5,118.64 418.9,108.34"/></g>
+    <g class="blue"><rect class="node" x="284.5" y="123.01" width="276" height="68" rx="14"/><circle class="well" cx="315.5" cy="157.01" r="20"/><use xlink:href="#i-doc" transform="translate(302.3,143.81) scale(.55)"/><text x="443.5" y="163.01" class="main">Question and passages</text></g>
+    <g class="violet"><rect class="node" x="305" y="238" width="235" height="68" rx="14"/><circle class="well" cx="336" cy="272" r="20"/><use xlink:href="#i-graph" transform="translate(322.8,258.8) scale(.55)"/><text x="443.5" y="278" class="main">Dense embedding</text></g>
+    <g class="green"><rect class="node" x="172" y="353" width="307" height="68" rx="14"/><circle class="well" cx="203" cy="387" r="20"/><use xlink:href="#i-rank" transform="translate(189.8,373.8) scale(.55)"/><text x="346.5" y="393" class="main">Cosine candidate selection</text></g>
+    <g class="blue"><rect class="node" x="182" y="468" width="287" height="68" rx="14"/><circle class="well" cx="213" cy="502" r="20"/><use xlink:href="#i-search" transform="translate(199.8,488.8) scale(.55)"/><text x="346.5" y="508" class="main">Cross encoder reranking</text></g>
+    <g class="violet"><rect class="node" x="87" y="620" width="301" height="76" rx="14"/><circle class="well" cx="118" cy="658" r="20"/><use xlink:href="#i-target" transform="translate(104.8,644.8) scale(.55)"/><text x="258.5" y="652.5" class="main">Entity extraction from top</text><text x="258.5" y="675.5" class="main">passages</text></g>
+    <g class="green"><rect class="node" x="27" y="780" width="235" height="76" rx="14"/><circle class="well" cx="58" cy="818" r="20"/><use xlink:href="#i-scale" transform="translate(44.8,804.8) scale(.55)"/><text x="165.5" y="812.5" class="main">Context grounded</text><text x="165.5" y="835.5" class="main">generation</text></g>
+    <g class="green"><rect class="node" x="0" y="940" width="289" height="68" rx="14"/><circle class="well" cx="31" cy="974" r="20"/><use xlink:href="#i-check" transform="translate(17.8,960.8) scale(.55)"/><text x="165.5" y="980" class="main">Answer and token usage</text></g>
+    <g class="green"><rect class="node" x="323" y="940" width="201" height="68" rx="14"/><circle class="well" cx="354" cy="974" r="20"/><use xlink:href="#i-check" transform="translate(340.8,960.8) scale(.55)"/><text x="444.5" y="980" class="main">One SIE server</text></g>
+    <g class="ink"><rect class="node" x="302" y="0.01" width="241" height="76" rx="14"/><circle class="well" cx="333" cy="38.01" r="20"/><use xlink:href="#i-doc" transform="translate(319.8,24.81) scale(.55)"/><text x="443.5" y="32.51" class="main">Bounded workload</text><text x="443.5" y="55.51" class="main">workers</text></g>
+    <g class="violet"><rect class="pill" x="524.5" y="563" width="64" height="30" rx="10"/><text x="556.5" y="583.6" class="badge">HTTP</text></g>
+    <g class="violet"><rect class="pill" x="431.39" y="723" width="64" height="30" rx="10"/><text x="463.39" y="743.6" class="badge">HTTP</text></g>
+    <g class="violet"><rect class="pill" x="341.5" y="803" width="64" height="30" rx="10"/><text x="373.5" y="823.6" class="badge">HTTP</text></g>
+    <g class="violet"><rect class="pill" x="228.5" y="883" width="64" height="30" rx="10"/><text x="260.5" y="903.6" class="badge">HTTP</text></g>
+  </g>
+</svg>

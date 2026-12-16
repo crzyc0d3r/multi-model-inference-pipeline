@@ -1,4 +1,4 @@
-# Multi Model Inference Pipeline
+# Multi-model inference pipeline
 
 Run an embedder, reranker, entity extractor, and generator through one
 [Superlinked Inference Engine (SIE)](https://github.com/superlinked/sie) server.
@@ -14,27 +14,14 @@ weights or allocating a GPU. Live mode calls an existing SIE server.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Q[Question and passages] --> E[Dense embedding]
-    E --> C[Cosine candidate selection]
-    C --> R[Cross encoder reranking]
-    R --> X[Entity extraction from top passages]
-    X --> G[Context grounded generation]
-    G --> A[Answer and token usage]
-    E -. HTTP .-> S[One SIE server]
-    R -. HTTP .-> S
-    X -. HTTP .-> S
-    G -. HTTP .-> S
-    W[Bounded workload workers] --> Q
-```
+![Multi-model inference pipeline · Architecture and data flow](docs/architecture.svg)
 
 The application sends four sequential inference calls per workflow. Multiple
 workflows run concurrently, so the server receives interleaved model requests.
 SIE owns model loading, memory management, and batching; this project implements
 the client and workload, rather than duplicating the inference engine.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility |
 | --- | --- |
